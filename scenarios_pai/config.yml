@@ -1,0 +1,18 @@
+---
+b2b:
+  sbc:
+    xfer:
+      blind_immediate_release: yes
+      enable: yes
+kamailio:
+  proxy:
+    allow_refer_method: yes
+    generate_responder_cdr_data: yes
+    presence:
+      enable: yes
+    skip_cf_loop: 'yes'
+    lnp:
+      enable: no
+    xfer_other_party_pai: yes
+pbx:
+  enable: yes

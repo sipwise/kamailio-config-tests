@@ -1,0 +1,8 @@
+{
+  "@invite-xfer-blind-pstn-colp-pstn.scenarios-pai.test": {
+    "nat_sipping": "no"
+  },
+  "testuser1003@invite-xfer-blind-pstn-colp-pstn.scenarios-pai.test": {
+    "colp_pstn": true
+  }
+}

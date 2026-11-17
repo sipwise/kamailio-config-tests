@@ -1,0 +1,5 @@
+{
+  "@invite-group-xfer-blind-pstn.scenarios-pai.test": {
+    "nat_sipping": "no"
+  }
+}
