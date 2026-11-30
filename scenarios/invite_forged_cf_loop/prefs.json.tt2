@@ -1,0 +1,5 @@
+{
+    "@invite-forged-cf-loop.scenarios.test": {
+        "nat_sipping": "no"
+    }
+}

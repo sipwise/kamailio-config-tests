@@ -1,0 +1,26 @@
+---
+[% scenarios.0.responders.0.username %]@invite-lb-loop-cf-voicebox.scenarios-lb-loop.test:
+  destinations:
+    destinations:
+      - destination: voicebox
+        priority: 0
+        timeout: 5
+    name: dest1001
+  mappings:
+    cfu:
+      - bnumberset: null
+        destinationset: dest1001
+        sourceset: null
+        timeset: null
+        enabled: true
+    cfb: []
+    cfna: []
+    cft: []
+    cfs: []
+    cfr: []
+    cfo: []
+  voicebox:
+    pin: 0000
+    email: root@invite-lb-loop-cf-voicebox.scenarios-lb-loop.test
+    attach: 1
+    delete: 1

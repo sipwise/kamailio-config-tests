@@ -1,0 +1,7 @@
+---
+# ENABLE_LOCAL_LB_LOOP (kamailio/tags_header): LI enabled + distributed cluster sets.
+# CF loops towards local applications are routed sems -> LB -> proxy with P-NGCP-Local
+cluster_sets:
+  type: distributed
+intercept:
+  enable: yes

@@ -1,0 +1,5 @@
+{
+    "@invite-lb-loop-forged-local.scenarios-lb-loop.test": {
+        "nat_sipping": "no"
+    }
+}

@@ -1,0 +1,14 @@
+---
+b2b:
+  sbc:
+    xfer:
+      blind_immediate_release: no
+      enable: no
+kamailio:
+  proxy:
+    allow_refer_method: no
+    generate_responder_cdr_data: no
+    lnp:
+      enable: no
+    # CF towards local applications has to go through the sems CF loop
+    skip_cf_loop: 'no'
