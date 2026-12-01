@@ -15,7 +15,7 @@ peer_invite_lb_loop_forged_local:
     - group_id: peer_invite_lb_loop_forged_local_group
       callee_prefix: ""
       callee_pattern: ''
-      caller_pattern: ''
+      caller_pattern: '^sip:.+@invite-lb-loop-forged-local.scenarios-lb-loop.test'
       description: ""
   hosts:
     - group_id: peer_invite_lb_loop_forged_local_group

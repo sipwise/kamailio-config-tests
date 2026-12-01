@@ -15,7 +15,7 @@ peer_invite_forged_cf_loop:
     - group_id: peer_invite_forged_cf_loop_group
       callee_prefix: ""
       callee_pattern: ''
-      caller_pattern: ''
+      caller_pattern: '^sip:.+@invite-forged-cf-loop.scenarios.test'
       description: ""
   hosts:
     - group_id: peer_invite_forged_cf_loop_group
