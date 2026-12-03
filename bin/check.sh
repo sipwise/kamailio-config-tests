@@ -593,11 +593,13 @@ run_sipp() {
   done
 
   for res in ${responder_pid}; do
-    base=$(echo "${res}"| cut -d: -f1)
-    pid=$(echo "${res}"| cut -d: -f2)
+    base=${res%%:*}
+    pid=${res#*:}
+
     if ps -p"${pid}" &> /dev/null ; then
-      echo "$(date) - sipp responder ${base} pid ${pid} not finished yet. Waiting 5 secs"
-      sleep 5
+      echo "$(date) - sipp responder ${base} pid ${pid} not finished yet. Waiting 1 sec"
+      sleep 1
+
       if ps -p"${pid}" &> /dev/null ; then
         echo "$(date) - sipp responder ${base} pid ${pid} not finished yet. Killing it"
         kill -SIGUSR1 "${pid}"
