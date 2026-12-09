@@ -1,0 +1,5 @@
+{
+    "@invite-cancel-invite-proc.scenarios.test": {
+        "nat_sipping": "no"
+    }
+}

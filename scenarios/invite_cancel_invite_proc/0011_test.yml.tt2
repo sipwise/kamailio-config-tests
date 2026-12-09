@@ -1,0 +1,20 @@
+flow:
+  - start|DEFAULT_ROUTE:
+  - start|ROUTE_ENTRY:
+  - return|ROUTE_ENTRY:
+  - start|ROUTE_INIT_LOG_LEVEL:
+  - return|ROUTE_INIT_LOG_LEVEL:
+  - start|ROUTE_NET_INFO:
+  - return|ROUTE_NET_INFO:
+  - start|ROUTE_CANCEL_INVITE_PROC:
+  - start|ROUTE_DROP:
+  - start|ROUTE_RUNTIME:
+  - return|ROUTE_RUNTIME:
+  - exit|ROUTE_DROP:
+sip_in:
+  - 'CANCEL sip:[% scenarios.0.responders.0.username %]@invite-cancel-invite-proc.scenarios.test SIP/2.0'
+  - 'From: <sip:[% scenarios.0.username %]@invite-cancel-invite-proc.scenarios.test>;tag=[\w-]+'
+  - 'To: <sip:[% scenarios.0.responders.0.username %]@invite-cancel-invite-proc.scenarios.test>'
+  - 'CSeq: \d+ CANCEL'
+  - 'Content-Length:\s+0'
+sip_out: []

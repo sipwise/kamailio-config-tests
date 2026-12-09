@@ -1,0 +1,44 @@
+flow:
+  - start|DEFAULT_ROUTE:
+  - start|ROUTE_ENTRY:
+  - return|ROUTE_ENTRY:
+  - start|ROUTE_INIT_LOG_LEVEL:
+  - return|ROUTE_INIT_LOG_LEVEL:
+  - start|ROUTE_NET_INFO:
+  - return|ROUTE_NET_INFO:
+  - start|ROUTE_CANCEL_INVITE_PROC:
+  - return|ROUTE_CANCEL_INVITE_PROC:
+  - start|ROUTE_CHECK_TEL_URI:
+  - return|ROUTE_CHECK_TEL_URI:
+  - start|ROUTE_PRX_REQUEST:
+  - start|ROUTE_INITVARS:
+  - return|ROUTE_INITVARS:
+  - start|ROUTE_LOCAL:
+  - start|ROUTE_CANCEL_INVITE_PROC:
+  - return|ROUTE_CANCEL_INVITE_PROC:
+  - start|ROUTE_EXIT:
+  - start|ROUTE_RUNTIME:
+  - return|ROUTE_RUNTIME:
+  - exit|ROUTE_EXIT:
+sip_in:
+  - 'CANCEL sip:[% scenarios.0.responders.0.username %]@invite-cancel-invite-proc.scenarios.test SIP/2.0'
+  - 'From: <sip:[% scenarios.0.username %]@invite-cancel-invite-proc.scenarios.test>;tag=[\w-]+'
+  - 'To: <sip:[% scenarios.0.responders.0.username %]@invite-cancel-invite-proc.scenarios.test>'
+  - 'CSeq: \d+ CANCEL'
+  - 'Content-Length:\s+0'
+sip_out:
+  - [
+      'CANCEL sip:[% scenarios.0.responders.0.username %]@[% scenarios.0.responders.0.ip %]:[% scenarios.0.responders.0.port %] SIP/2.0',
+      'From: <sip:[% invite_cancel_invite_proc_scenarios_test.testuser1002.phone_number %]@invite-cancel-invite-proc.scenarios.test>;tag=[\w-]+',
+      'To: <sip:[% scenarios.0.responders.0.username %]@invite-cancel-invite-proc.scenarios.test>',
+      'CSeq: \d+ CANCEL',
+      'Content-Length:\s+0',
+    ]
+  - [
+      'SIP/2.0 200 canceling',
+      'From: <sip:[% scenarios.0.username %]@invite-cancel-invite-proc.scenarios.test>;tag=[\w-]+',
+      'To: <sip:[% scenarios.0.responders.0.username %]@invite-cancel-invite-proc.scenarios.test>;tag=[\w-]+',
+      'CSeq: \d+ CANCEL',
+      'Server: Sipwise NGCP Proxy',
+      'Content-Length:\s+0',
+    ]
