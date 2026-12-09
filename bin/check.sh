@@ -597,8 +597,12 @@ run_sipp() {
     pid=${res#*:}
 
     if ps -p"${pid}" &> /dev/null ; then
-      echo "$(date) - sipp responder ${base} pid ${pid} not finished yet. Waiting 1 sec"
-      sleep 1
+      echo "$(date) - sipp responder ${base} pid ${pid} not finished yet. Waiting up to 5 secs"
+      # most responders end within a fraction of a second, some scenarios pause before the last message
+      for _ in {1..25}; do
+        ps -p"${pid}" &> /dev/null || break
+        sleep 0.2
+      done
 
       if ps -p"${pid}" &> /dev/null ; then
         echo "$(date) - sipp responder ${base} pid ${pid} not finished yet. Killing it"
