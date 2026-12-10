@@ -1,0 +1,10 @@
+{
+    "@invite-pac-late-offer-race.scenarios-pre-announcement.test": {
+        "nat_sipping": "no",
+        "sound_set": "invite_pac_late_offer_race"
+    },
+    "[% scenarios.0.responders.0.username %]@invite-pac-late-offer-race.scenarios-pre-announcement.test": {
+        "play_announce_before_call_setup": true,
+        "announce_conn_type": "established"
+    }
+}

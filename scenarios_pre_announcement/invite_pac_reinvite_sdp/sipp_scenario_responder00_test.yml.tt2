@@ -1,0 +1,17 @@
+messages:
+- - 'INVITE sip:[% scenarios.0.responders.0.username %]@[% scenarios.0.responders.0.ip %]:[% scenarios.0.responders.0.port %] SIP/2.0'
+  - 'To: <sip:[% scenarios.0.responders.0.username %]@invite-pac-reinvite-sdp.scenarios-pre-announcement.test>'
+  - 'CSeq: \d+ INVITE'
+  - 'Content-Type: application/sdp'
+  - 'm=audio \d+ RTP/AVP 8'
+- - 'ACK sip:[% scenarios.0.responders.0.ip %]:[% scenarios.0.responders.0.port %];transport=UDP SIP/2.0'
+  - 'CSeq: \d+ ACK'
+# re-INVITE (SBC leg's session refresh), passed by the DSM
+- - 'INVITE sip:[% scenarios.0.responders.0.ip %]:[% scenarios.0.responders.0.port %];transport=UDP SIP/2.0'
+  - 'CSeq: \d+ INVITE'
+  - 'Content-Type: application/sdp'
+  - 'm=audio \d+ RTP/AVP 8'
+- - 'ACK sip:[% scenarios.0.responders.0.ip %]:[% scenarios.0.responders.0.port %];transport=UDP SIP/2.0'
+  - 'CSeq: \d+ ACK'
+- - 'BYE sip:[% scenarios.0.responders.0.ip %]:[% scenarios.0.responders.0.port %];transport=UDP SIP/2.0'
+  - 'CSeq: \d+ BYE'

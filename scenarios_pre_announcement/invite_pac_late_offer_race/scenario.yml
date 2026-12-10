@@ -1,0 +1,44 @@
+---
+test_uuid: invite_pac_late_offer_race
+description: >-
+  Same as `invite_pac_late_offer`, but the callee answers
+  while the caller still hasn't sent the ACK (with the SDP answer) for the DSM's 200OK
+  with the late offer. The callee's 200OK must be postponed by the DSM until that ACK
+  comes, only then the caller gets re-INVITEd with the callee's SDP (the call must
+  not be torn down).
+domains:
+  invite-pac-late-offer-race.scenarios-pre-announcement.test:
+    reseller_id: 1
+customers:
+  'customer.test':
+    contacts:
+      - email: "customer.test@spce.test"
+        reseller_id: 1
+    details:
+      status: 'active'
+      type: 'sipaccount'
+      billing_profile_id: 1
+      reseller_id: 1
+subscribers:
+  invite-pac-late-offer-race.scenarios-pre-announcement.test:
+    testuser1002:
+      customer: 'customer.test'
+      password: testuser
+      cc: 43
+      ac: 1
+      sn: 1002
+    testuser1003:
+      customer: 'customer.test'
+      password: testuser
+      cc: 43
+      ac: 1
+      sn: 1003
+scenarios:
+  - ip: 127.126.0.1
+    username: testuser1002
+    domain: invite-pac-late-offer-race.scenarios-pre-announcement.test
+    responders:
+      - ip: 127.1.0.1
+        username: testuser1003
+        domain: invite-pac-late-offer-race.scenarios-pre-announcement.test
+        register: 'yes'
