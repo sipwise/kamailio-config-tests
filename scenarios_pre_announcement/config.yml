@@ -13,3 +13,7 @@ kamailio:
     pre_announce_keep_codec: yes
     pre_announce_keep_port: yes
     skip_cf_loop: 'yes'
+pbx:
+  # play_and_connect (invite_pac_*): the proxy trusts the INVITE from the
+  # app towards the callee (from_pbx) only with PBX enabled (ENABLE_PBX)
+  enable: yes
