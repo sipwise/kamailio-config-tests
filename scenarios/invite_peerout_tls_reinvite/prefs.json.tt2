@@ -1,0 +1,5 @@
+{
+    "@invite-peerout-tls-reinvite.scenarios.test": {
+        "nat_sipping": "no"
+    }
+}
