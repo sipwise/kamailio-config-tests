@@ -26,7 +26,7 @@ usage() {
   echo -e "\\t-t: timeout. default 10/25(responder)"
   echo -e "\\t-i: IP. default 127.0.0.1"
   echo -e "\\t-I: SIP_SERVER IP. default 127.0.0.1"
-  echo -e "\\t-T: transport [UDP|TCP] default UDP"
+  echo -e "\\t-T: transport [UDP|TCP|TLS] default UDP"
   echo -e "\\t-r: responder"
   echo -e "\\t-b: run sipp in background (responder)"
   echo -e "\\t-l: log_message_file"
@@ -88,11 +88,15 @@ else
   ERR_LOG="-trace_err"
 fi
 
-if [ "${TRANSPORT}" == "tcp" ]; then
-    TRANSPORT_ARG="-t t1"
-else
-    TRANSPORT_ARG="-t u1"
-fi
+# sipp needs a certificate for TLS, use the same as the lb by default
+TLS_CERT=${TLS_CERT:-"/etc/ngcp-config/shared-files/ssl/myserver.crt"}
+TLS_KEY=${TLS_KEY:-"/etc/ngcp-config/shared-files/ssl/myserver.key"}
+
+case "${TRANSPORT}" in
+  tcp) TRANSPORT_ARG="-t t1";;
+  tls) TRANSPORT_ARG="-t l1 -tls_cert ${TLS_CERT} -tls_key ${TLS_KEY}";;
+  *) TRANSPORT_ARG="-t u1";;
+esac
 # shellcheck disable=SC2086
 {
 if [ -z "${RESP}" ]; then

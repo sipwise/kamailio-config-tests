@@ -194,9 +194,7 @@ def convert_sippmsg_to_json(filepath):
 
     # now pick out only received sipp messages
     for each in content_list:
-        if ("UDP message received" in each) or (
-            "TCP message received" in each
-        ):
+        if re.search(r"(UDP|TCP|TLS) message received", each):
             # delete all undesired lines from each memeber's raw text
             each = each.replace("\n\n\n", "\n").replace("\n\n", "\n")
             each = each.replace('"', '\\"')

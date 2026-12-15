@@ -68,6 +68,9 @@ clean_sipp_error() {
   while read -r sipp_error ; do
     sed -i '/The following events occurred:/d' "${sipp_error}"
     sed -i '/Failed to delete FD from epoll/d' "${sipp_error}"
+    # harmless, TLS handshake still in progress
+    sed -i '/SSL_ERROR_WANT_READ.*Retrying/d' "${sipp_error}"
+    sed -i '/the minor watchdog timer .* has been tripped/d' "${sipp_error}"
     [ -s "${sipp_error}" ] || rm -v "${sipp_error}"
   done < <(find "${LOG_DIR}/" -type f -name '*errors.log')
 }

@@ -43,7 +43,7 @@ def load_yaml(filepath):
 
 def load_sipp_msg(filepath):
     mark = re.compile(r"^-+ .+")
-    recv = re.compile(r"^(TCP|UDP) message received .+")
+    recv = re.compile(r"^(TCP|UDP|TLS) message received .+")
     res = []
     msg = []
     flag = False
