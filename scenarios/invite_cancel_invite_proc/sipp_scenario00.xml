@@ -82,16 +82,13 @@
   <recv response="100" optional="true">
   </recv>
 
-  <recv response="180">
-  </recv>
-
   <!-- pretend the INVITE is still in the proxy script: the proxy drops the
        CANCEL and the LB keeps retransmitting it until the mark is gone -->
-  <nop>
+  <recv response="180">
     <action>
       <exec command="ngcp-kamcmd proxy htable.seti invite_proc 'NGCP%[field4 line=0]%///[call_id]::2' 1"/>
     </action>
-  </nop>
+  </recv>
 
   <pause milliseconds="1000"/>
 
@@ -111,16 +108,15 @@
     ]]>
   </send>
 
-  <!-- runs in the background, kamcmd takes ~0.3 s: the mark goes away
-       ~1 s after the CANCEL, between the LB retransmissions at 0.5 s and
-       1.5 s, so the proxy drops the CANCEL twice and accepts the third -->
-  <nop>
+  <!-- the LB answers the CANCEL at once, so this runs right after it.
+       kamcmd takes ~0.3 s: the mark goes away ~1 s after the CANCEL, between
+       the LB retransmissions at 0.5 s and 1.5 s, so the proxy drops the CANCEL
+       twice and accepts the third. In the recv, not in a <nop> after the send:
+       sipp 3.6 treats a reply that comes in during a <nop> as unexpected -->
+  <recv response="200" rtd="3">
     <action>
       <exec command="sleep 0.6; ngcp-kamcmd proxy htable.delete invite_proc 'NGCP%[field4 line=0]%///[call_id]::2'"/>
     </action>
-  </nop>
-
-  <recv response="200" rtd="3">
   </recv>
 
   <recv response="487">
