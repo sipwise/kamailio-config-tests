@@ -1,0 +1,5 @@
+{
+  "@invite-xfer-blind-int-refby-ip.scenarios-pai.test": {
+    "nat_sipping": "no"
+  }
+}
